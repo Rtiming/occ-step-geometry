@@ -1,0 +1,2 @@
+# pythonocc-core is installed via conda-forge, not pip:
+#   conda install -c conda-forge pythonocc-core

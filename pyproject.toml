@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "occ-step-geometry"
+version = "0.1.0"
+description = "A friendly helper layer over pythonocc-core: read STEP files into clean FaceInfo objects with area, normals, adjacency and boundary edges."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Rtiming" }]
+keywords = ["cad", "step", "opencascade", "pythonocc", "geometry", "brep", "mesh", "topology"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Multimedia :: Graphics :: 3D Modeling",
+    "Intended Audience :: Science/Research",
+]
+# NOTE: pythonocc-core is distributed via conda-forge, not PyPI, so it is not
+# listed here. Install it with: conda install -c conda-forge pythonocc-core
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Rtiming/occ-step-geometry"
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.setuptools]
+packages = ["occ_step_geometry"]
