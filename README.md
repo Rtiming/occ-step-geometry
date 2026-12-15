@@ -1,7 +1,7 @@
-<h1 align="center">occ-step-geometry</h1>
+<h1 align="center">step-faces</h1>
 
 <p align="center">
-  <strong>The friendly STEP-reading layer pythonocc never shipped.</strong>
+  <strong>Read STEP CAD files in Python and get each face's type, area, normal and neighbours.</strong>
 </p>
 
 <p align="center">
@@ -9,6 +9,11 @@
 </p>
 
 <p align="center">
+  For Python users of pythonocc-core / OpenCASCADE who need per-face geometry from STEP files without learning the whole OCC API.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0-orange.svg" alt="Version 0.1.0">
   <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License">
   <img src="https://img.shields.io/badge/python-3.9%2B-blue.svg" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/built%20on-pythonocc--core-orange.svg" alt="pythonocc-core">
@@ -24,7 +29,7 @@
 
 [pythonocc-core](https://github.com/tpaviot/pythonocc-core) gives you the full power of OpenCASCADE — and its full learning curve. Doing something as basic as *"read this STEP file and tell me each face's area, normal, and which faces touch it"* means wrangling `TopExp_Explorer`, `BRep_Tool`, `BRepGProp`, `GeomLProp_SLProps`, surface casts, UV bounds, and orientation flags by hand.
 
-`occ-step-geometry` is that boilerplate, done once and tested:
+`step-faces` is that boilerplate, done once and tested:
 
 ```python
 from occ_step_geometry import read_step, collect_faces
@@ -44,12 +49,12 @@ It returns plain frozen dataclasses (no OCC objects leak into your logic unless 
 # pythonocc-core ships via conda (it bundles the OpenCASCADE C++ libs)
 conda install -c conda-forge pythonocc-core
 
-git clone https://github.com/Rtiming/occ-step-geometry.git
-cd occ-step-geometry
+git clone https://github.com/Rtiming/step-faces.git
+cd step-faces
 pip install -e .          # or just put occ_step_geometry/ on your path
 ```
 
-> `pythonocc-core` is distributed through conda-forge, not PyPI. Everything else here is pure Python.
+> `pythonocc-core` is distributed through conda-forge, not PyPI. Everything else here is pure Python. The import name is `occ_step_geometry`.
 
 ---
 
@@ -119,6 +124,10 @@ All data objects (`FaceInfo`, `BoundingBox`, `SurfaceSample`, `UvBounds`, `Bound
 pip install pytest
 python -m pytest tests/ -q   # self-contained: builds an OCC box, no STEP file needed
 ```
+
+## Status
+
+Version 0.1.0, first public release (June 2026). The tests build an OCC box in memory, so they need pythonocc-core but no STEP file. The repository was renamed from `occ-step-geometry` in December 2026; the import name did not change. See [CHANGELOG.md](CHANGELOG.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
